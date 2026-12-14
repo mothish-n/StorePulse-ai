@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-blue: #2a2fd6;
+  --color-blue-deep: #1b1e8f;
+  --color-blue-soft: #e5e6fc;
+  --color-ink: #15153f;
+  --color-ink-soft: #46476b;
+  --color-muted: #63647f;
+  --color-paper: #f2f3f8;
+  --color-line: #dcdeea;
+  --color-sun: #ffc233;
+  --color-sun-soft: #fff0c7;
+  --color-good: #0a6e44;
+  --color-good-soft: #dff3e9;
+  --color-bad: #a82a20;
+  --color-bad-soft: #fbe6e3;
+
+  --shadow-lift: 0 30px 70px -30px rgb(16 17 80 / 0.45);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-sun);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--color-ink);
+  }
+  button:not(:disabled),
+  summary,
+  label[for],
+  input[type='range'] {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8;
+  }
+  /* Headlines use the width axis of Archivo; body copy stays at normal width. */
+  .display {
+    font-stretch: 116%;
+    font-weight: 750;
+    letter-spacing: -0.028em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  .title {
+    font-stretch: 108%;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+  .panel {
+    @apply rounded-2xl border border-line bg-white;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

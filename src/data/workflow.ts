@@ -1,0 +1,42 @@
+export const workflowSteps = [
+  {
+    id: 'install',
+    title: 'Install and approve',
+    text: 'The merchant installs the app and reviews exactly what it can read. It opens inside the Shopify admin, built with App Bridge.',
+    heading: 'Permissions requested',
+    lines: ['read_orders', 'read_products', 'read_inventory', 'read_customers', 'write_pixels, read_customer_events'],
+    note: 'By default Shopify exposes about 60 days of orders. Older history needs extra approval.',
+  },
+  {
+    id: 'sync',
+    title: 'Import history',
+    text: 'A background job pulls products, orders and stock through the GraphQL Admin API, respecting its rate limits.',
+    heading: 'Server flow',
+    lines: ['App Bridge ID token', 'Token exchange for an expiring access token', 'Bulk query for orders and products', 'Store normalised records per shop'],
+    note: 'Access and refresh tokens would be encrypted and kept on the server only.',
+  },
+  {
+    id: 'listen',
+    title: 'Stay current',
+    text: 'Webhooks report changes as they happen, and a web pixel records storefront steps such as add to cart.',
+    heading: 'Events subscribed',
+    lines: ['orders/create, orders/updated', 'inventory_levels/update', 'product_viewed, product_added_to_cart', 'checkout_started, checkout_completed', 'app/uninstalled'],
+    note: 'Each webhook signature is verified, and duplicate deliveries are ignored.',
+  },
+  {
+    id: 'recommend',
+    title: 'Recommend',
+    text: 'Plain rules find the problems first. A language model then explains them in everyday words.',
+    heading: 'Example recommendation',
+    lines: ['Signal: stock cover below lead time', 'Evidence: 7 days left, 14 needed', 'Proposal: draft a reorder reminder', 'Status: waiting for approval'],
+    note: 'Only summary figures would be sent to the model, never customer names or addresses.',
+  },
+  {
+    id: 'act',
+    title: 'Approve and act',
+    text: 'Nothing changes until the merchant says so. Approved actions run through Shopify, with a record of what happened.',
+    heading: 'After approval',
+    lines: ['Check the permission needed', 'Run the change through the Admin API or a Flow trigger', 'Log who approved it and when', 'Offer undo where the change allows'],
+    note: 'Write permissions would be requested only when a merchant turns on a feature that needs them.',
+  },
+];
